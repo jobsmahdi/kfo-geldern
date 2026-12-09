@@ -1,0 +1,55 @@
+Offene Platzhalter (gestrichelt markiert) - bitte ergänzen / Open placeholders:
+
+/invisalign/kosten/
+    Preisspanne für typische Behandlungen ergänzen, falls gewünscht
+
+/invisalign/kosten/
+    Konkrete Ratenzahlung bzw. Finanzierung der Praxis ergänzen
+
+/invisalign/faq/
+    Dauer des ersten Termins ergänzen
+
+/invisalign/faq/
+    Weitere Unterlagen der Praxis ergänzen
+
+/praxis/
+    Teamfotos, Namen und Qualifikationen ergänzen
+
+/praxis/
+    Studium, Fachzahnarzt-Weiterbildung, Fortbildungen und Mitgliedschaften ergänzen
+
+/kosten/
+    Ratenzahlung, Finanzierung und Preise für Zusatzleistungen ergänzen
+
+/haeufige-fragen/
+    Praxisregel ergänzen
+
+/kontakt/
+    Stufenfreier Zugang, Aufzug und Behindertenparkplatz bestätigen
+
+/en/invisalign/costs/
+    Add a price range for typical treatments, if desired
+
+/en/invisalign/costs/
+    Add the practice's actual instalment or financing offer
+
+/en/invisalign/faq/
+    Add the length of the first appointment
+
+/en/invisalign/faq/
+    Add the practice's other required documents
+
+/en/practice/
+    Add team photos, names and qualifications
+
+/en/practice/
+    Add studies, specialist training, further education and memberships
+
+/en/costs/
+    Add instalment plans, financing and prices for additional services
+
+/en/faq/
+    Add practice rule
+
+/en/contact/
+    Confirm step-free access, lift and disabled parking
