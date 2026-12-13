@@ -1,3 +1,29 @@
+/* Animated follow cursor: small dot + trailing ring. Desktop mouse only. */
+(function(){
+if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var de=document.documentElement,dot=document.createElement("div"),ring=document.createElement("div"),
+mx=0,my=0,rx=0,ry=0,seen=false,nat=false,raf=0,
+HOT="a,button,summary,label,select,.btn,.filebtn,[role=button],input[type=checkbox],input[type=file],input[type=submit]",
+TXT="input:not([type=checkbox]):not([type=file]):not([type=submit]),textarea";
+dot.className="cur-dot";ring.className="cur-ring";
+dot.setAttribute("aria-hidden","true");ring.setAttribute("aria-hidden","true");
+document.body.appendChild(ring);document.body.appendChild(dot);
+function show(on){de.classList.toggle("cur-on",on)}
+function tick(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
+ring.style.transform="translate3d("+rx+"px,"+ry+"px,0) translate(-50%,-50%)";
+raf=(Math.abs(mx-rx)>.1||Math.abs(my-ry)>.1)?requestAnimationFrame(tick):0}
+addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;
+dot.style.transform="translate3d("+mx+"px,"+my+"px,0) translate(-50%,-50%)";
+if(!seen){seen=true;rx=mx;ry=my}
+show(!nat);if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+document.addEventListener("mouseover",function(e){var t=e.target;if(!t||!t.closest)return;
+nat=!!(t.closest("iframe")||t.closest(TXT));if(nat)show(false);
+ring.classList.toggle("hot",!!t.closest(HOT))});
+de.addEventListener("mouseleave",function(){show(false)});
+addEventListener("blur",function(){show(false)});
+addEventListener("mousedown",function(){ring.classList.add("down")});
+addEventListener("mouseup",function(){ring.classList.remove("down")});
+})();
 var PAGE=document.body.dataset.page,L=PAGE.indexOf("en-")===0?"en":"de",nav=document.getElementById("nav");
 var ROUTES={"start": "/", "kinder": "/kinder/", "jugendliche": "/jugendliche/", "erwachsene": "/erwachsene/", "leistungen": "/leistungen/", "invisalign": "/invisalign/", "iv-ablauf": "/invisalign/behandlungsablauf/", "iv-pflege": "/invisalign/pflege-tipps/", "iv-kosten": "/invisalign/kosten/", "iv-faq": "/invisalign/faq/", "praxis": "/praxis/", "jobs": "/jobs/", "kosten": "/kosten/", "fragen": "/haeufige-fragen/", "kontakt": "/kontakt/", "termin": "/termin/", "impressum": "/impressum/", "datenschutz": "/datenschutz/", "sitemap": "/sitemap/", "en-start": "/en/", "en-kinder": "/en/children/", "en-jugendliche": "/en/teenagers/", "en-erwachsene": "/en/adults/", "en-leistungen": "/en/services/", "en-invisalign": "/en/invisalign/", "en-iv-ablauf": "/en/invisalign/treatment-process/", "en-iv-pflege": "/en/invisalign/care-tips/", "en-iv-kosten": "/en/invisalign/costs/", "en-iv-faq": "/en/invisalign/faq/", "en-praxis": "/en/practice/", "en-jobs": "/en/careers/", "en-kosten": "/en/costs/", "en-fragen": "/en/faq/", "en-kontakt": "/en/contact/", "en-termin": "/en/appointment/", "en-impressum": "/en/legal-notice/", "en-datenschutz": "/en/privacy/", "en-sitemap": "/en/sitemap/"};
 (function(){var old=location.hash.slice(1);if(old&&ROUTES[old]&&(PAGE==="start"||PAGE==="en-start")){location.replace(ROUTES[old]);return}
