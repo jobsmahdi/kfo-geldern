@@ -1,12 +1,12 @@
-/* Cursor trail: very small dots that slowly follow the normal arrow. Desktop mouse only. */
+/* Cursor trail: very small dots that slowly follow the TAIL END of the normal arrow (not the tip). Desktop mouse only. */
 (function(){
 if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-var de=document.documentElement,N=10,dots=[],pos=[],mx=0,my=0,seen=false,nat=false,raf=0;
+var de=document.documentElement,TX=8,TY=17,N=10,dots=[],pos=[],mx=0,my=0,seen=false,nat=false,raf=0;
 for(var i=0;i<N;i++){var d=document.createElement("div");d.className="cur-dot";d.setAttribute("aria-hidden","true");
 d.style.width=d.style.height=(4.5-i*.22).toFixed(1)+"px";d.style.setProperty("--o",(.8-i*.07).toFixed(2));
 document.body.appendChild(d);dots.push(d);pos.push({x:0,y:0})}
 function show(on){de.classList.toggle("cur-on",on)}
-function tick(){var tx=mx,ty=my,moving=false;
+function tick(){var tx=mx+TX,ty=my+TY,moving=false;
 for(var i=0;i<N;i++){var p=pos[i],k=i?.3:.12;
 p.x+=(tx-p.x)*k;p.y+=(ty-p.y)*k;
 if(Math.abs(tx-p.x)>.15||Math.abs(ty-p.y)>.15)moving=true;
@@ -14,11 +14,22 @@ dots[i].style.transform="translate3d("+p.x+"px,"+p.y+"px,0) translate(-50%,-50%)
 tx=p.x;ty=p.y}
 raf=moving?requestAnimationFrame(tick):0}
 addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;
-if(!seen){seen=true;for(var i=0;i<N;i++){pos[i].x=mx;pos[i].y=my}}
+if(!seen){seen=true;for(var i=0;i<N;i++){pos[i].x=mx+TX;pos[i].y=my+TY}}
 show(!nat);if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
 document.addEventListener("mouseover",function(e){var t=e.target;if(!t||!t.closest)return;
 nat=!!t.closest("iframe");if(nat)show(false);
-de.classList.toggle("cur-hot",getComputedStyle(t).cursor==="pointer")});
+var nb=!!t.closest(".mi>button")&&matchMedia("(min-width:1101px)").matches;de.classList.toggle("cur-hot",getComputedStyle(t).cursor==="pointer"||nb)});
+/* Click: hand "pushes" (tap + ripple); native hand stays unchanged until a link/button is pressed. */
+var hd=document.createElement("div"),rp=document.createElement("div"),pto;hd.className="cur-hand";rp.className="cur-rip";hd.setAttribute("aria-hidden","true");rp.setAttribute("aria-hidden","true");
+hd.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M9.5 2.2c-.9 0-1.6.7-1.6 1.6v8.4l-1.4-1.3c-.7-.6-1.7-.6-2.3.1-.5.6-.5 1.4 0 2l4.6 5.6c.9 1.1 2.2 1.7 3.6 1.7h3.6c2.3 0 4.1-1.8 4.1-4.1v-4.3c0-.8-.6-1.4-1.4-1.4-.3 0-.5.1-.7.2-.1-.6-.7-1.1-1.3-1.1-.4 0-.7.1-.9.4-.2-.5-.7-.9-1.3-.9-.3 0-.5.1-.7.2V3.8c0-.9-.7-1.6-1.6-1.6z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+document.body.append(hd,rp);
+document.addEventListener("mousedown",function(e){if(e.button||!e.target.nodeType||getComputedStyle(e.target).cursor!=="pointer")return;
+hd.style.left=rp.style.left=e.clientX+"px";hd.style.top=rp.style.top=e.clientY+"px";de.classList.remove("cur-press");void hd.offsetWidth;de.classList.add("cur-press");
+clearTimeout(pto);pto=setTimeout(function(){de.classList.remove("cur-press")},520)},true);
+document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href]");
+if(!l||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||l.target||l.hasAttribute("download")||!de.classList.contains("cur-press"))return;
+var u=new URL(l.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search&&u.hash))return;
+e.preventDefault();setTimeout(function(){location.href=l.href},380)});
 de.addEventListener("mouseleave",function(){show(false)});
 addEventListener("blur",function(){show(false)});
 })();
@@ -65,3 +76,6 @@ document.querySelectorAll(".svc").forEach(function(d){d.addEventListener("toggle
 document.addEventListener("click",function(e){var b=e.target.closest(".expbtn");if(b){var g=b.closest(".v").querySelector(".sgrid");g.dataset.all="1";g.querySelectorAll(".svc").forEach(function(o){o.open=true});return}
 var sm=e.target.closest(".svc>summary");if(sm){var g2=sm.closest(".sgrid");if(g2.dataset.all==="1"){e.preventDefault();g2.dataset.all="0";g2.querySelectorAll(".svc").forEach(function(o){o.open=false})}}});
 nav.addEventListener("click",function(e){var mb=e.target.closest(".menu-btn");if(mb){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o);return}var g=e.target.closest(".mi>button");if(g&&matchMedia("(max-width:1100px)").matches){var mi=g.parentNode,was=mi.classList.contains("open");nav.querySelectorAll(".mi.open").forEach(function(x){x.classList.remove("open")});if(!was)mi.classList.add("open")}});
+
+/*KFO-CHAT*//* Chat is OFF. After the relay is deployed (see chat-setup/README.md), change enabled:false to enabled:true. */
+window.KFO_CHAT={enabled:false,relay:"wss://www.kfo-geldern.de/chat"};if(window.KFO_CHAT.enabled)(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="/chat.css";document.head.append(l);var s=document.createElement("script");s.src="/chat.js";document.body.append(s)})();/*END-KFO-CHAT*/

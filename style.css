@@ -543,3 +543,19 @@ footer .fbar .cp{font-size:.8rem;color:#DCE5F2;margin:0;text-align:center}
 html.cur-on .cur-dot{opacity:var(--o,.7)}
 html.cur-on.cur-hot .cur-dot{opacity:0}
 @media print{.cur-dot{display:none}}
+
+/* Nav parents open on hover (desktop): normal arrow, no hand, no trail (see app.js) */
+@media(hover:hover) and (min-width:1101px){#nav .mi>button{cursor:default}}
+/* Click animation: hand pushes + ripple */
+.cur-hand,.cur-rip{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483001;opacity:0}
+.cur-hand{width:26px;height:26px;transform-origin:10px 3px}
+.cur-rip{width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid var(--acc);border-radius:50%}
+html.cur-press,html.cur-press *{cursor:none!important}
+html.cur-press .cur-hand{animation:kfo-tap .5s ease-out both}
+html.cur-press .cur-rip{animation:kfo-rip .5s ease-out both}
+@keyframes kfo-tap{0%{opacity:1;transform:translate(-10px,-3px) scale(1)}35%{opacity:1;transform:translate(-10px,1px) scale(.84) rotate(-8deg)}60%{opacity:1;transform:translate(-10px,-5px) scale(1.04)}100%{opacity:1;transform:translate(-10px,-3px) scale(1)}}
+@keyframes kfo-rip{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(3.2)}}
+@media print{.cur-hand,.cur-rip{display:none}}
+
+/* Mobile footer: contact block centred; home opening hours on 3 rows */
+@media(max-width:820px){footer .fcon{align-items:center;text-align:center}footer .fh .fcon .ohr{display:block}footer .fh .fcon .ohc{display:none}}
