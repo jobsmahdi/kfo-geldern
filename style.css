@@ -559,3 +559,5 @@ html.cur-press .cur-rip{animation:kfo-rip .5s ease-out both}
 
 /* Mobile footer: contact block centred; home opening hours on 3 rows */
 @media(max-width:820px){footer .fcon{align-items:center;text-align:center}footer .fh .fcon .ohr{display:block}footer .fh .fcon .ohc{display:none}}
+/* Mobile footer fix: contact block spans full width so its text is truly centred (all pages) */
+@media(max-width:820px){footer .fh,footer .fi{align-items:center}footer .fcon{align-self:stretch;align-items:center;text-align:center}}
